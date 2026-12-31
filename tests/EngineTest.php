@@ -85,7 +85,7 @@ final class EngineTest extends TestCase
         return [
             'paper too small' => ['x', new PageSetup(1, 1), Reason::WrongSetup, 'paper'],
             'nested too deep' => [str_repeat('<div>', 5000).'x', new PageSetup, Reason::TooLarge, 'Too much'],
-            'unknown character' => ["Total \u{E000} 500", new PageSetup, Reason::UnknownCharacters, 'U+E000'],
+            'unknown character' => ["Total \u{6f5} 500", new PageSetup, Reason::UnknownCharacters, 'U+06F5'],
         ];
     }
 

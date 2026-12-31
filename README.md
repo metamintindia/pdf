@@ -20,6 +20,9 @@ CSS has its own `@page` size or margins keeps those.
 
 - Styles in `<style>` or `style=""`, pictures as `data:` addresses, drawings as
   `<svg>`. Nothing is fetched, no file is opened and no script runs.
+- A picture shown many times may be kept once, as
+  `<script type="application/x-picture" id="logo">data:image/png;base64,…</script>`,
+  and named by each copy: `<img src="#logo">`.
 - Arial, Times and Courier are drawn with fonts of the same widths that are
   built in, so every server prints alike. ₹ and Devanagari, Bengali, Gujarati,
   Gurmukhi, Tamil, Telugu, Kannada, Malayalam and Odia text have fonts too.
@@ -49,7 +52,7 @@ $engine = new Engine(copies: '/path/to/app/storage/pdf-engine');
 | `ProgramsBlocked` | PHP may not start programs, or not from that folder |
 | `TooSlow`, `TooLarge` | The page is over a limit |
 | `WrongSetup` | The paper or margins make no sense |
-| `UnknownCharacters` | The page uses a character no built-in font has; the message names it |
+| `UnknownCharacters` | The page uses a digit or a currency sign no built-in font has; the message names it. Any other such character prints as an empty box |
 | `TextCheckFailed` | Some text would be missing or printed twice |
 
 ## Terms
