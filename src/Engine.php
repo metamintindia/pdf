@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace MetaMint\Pdf;
 
+use InvalidArgumentException;
+
 /**
  * Turns a print page's HTML into a PDF. The page must hold everything it
  * shows: pictures as `data:` addresses and styles in `<style>`. Nothing is
@@ -23,17 +25,29 @@ final readonly class Engine
     }
 
     /**
-     * The PDF of a page.
+     * The PDF of a page. A long page is better handed over as an open file
+     * (`tmpfile()`), which is read from its start and never held in PHP's memory.
+     *
+     * @param  string|resource  $html
      *
      * @throws PdfException
      */
-    public function render(string $html, PageSetup $setup = new PageSetup): string
+    public function render(mixed $html, PageSetup $setup = new PageSetup): string
     {
+        if (! is_string($html) && ! is_resource($html)) {
+            throw new InvalidArgumentException('The page must be text or an open file.');
+        }
+
         if (! function_exists('proc_open')) {
             throw new PdfException(Reason::ProgramsBlocked, 'This server does not let PHP start a program (proc_open is turned off), so no PDF can be made.');
         }
 
-        $page = $this->file($html);
+        $page = is_string($html) ? $this->file($html) : $html;
+
+        if (@fflush($page) === false || ! @rewind($page)) {
+            throw new PdfException(Reason::Failed, 'The page cannot be read from its start.');
+        }
+
         [$out, $errors] = [$this->file(), $this->file()];
         $process = @proc_open([$this->program->path(), '-', $setup->toJson(), '-'], [$page, $out, $errors], $pipes, null, []);
 

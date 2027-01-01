@@ -122,6 +122,7 @@ yoke 0.8.4 - Unicode-3.0 - https://github.com/unicode-org/icu4x
 yoke-derive 0.8.4 - Unicode-3.0 - https://github.com/unicode-org/icu4x
 zerofrom 0.1.8 - Unicode-3.0 - https://github.com/unicode-org/icu4x
 zerofrom-derive 0.1.8 - Unicode-3.0 - https://github.com/unicode-org/icu4x
+zlib-rs 0.6.10 - Zlib - https://github.com/trifectatechfoundation/zlib-rs
 zmij 1.0.23 - MIT - https://github.com/dtolnay/zmij
 zune-core 0.5.6 - MIT OR Apache-2.0 OR Zlib - https://github.com/etemesi254/zune-image
 zune-jpeg 0.5.19 - MIT OR Apache-2.0 OR Zlib - https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg
@@ -5575,6 +5576,30 @@ SPDX-License-Identifier: Unicode-3.0
 
 Portions of ICU4X may have been adapted from ICU4C and/or ICU4J.
 ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation and others.
+
+==============================================================================
+zlib-rs 0.6.10
+==============================================================================
+
+(C) 2024 Trifecta Tech Foundation 
+
+This software is provided 'as-is', without any express or implied
+warranty. In no event will the authors be held liable for any damages
+arising from the use of this software.
+
+Permission is granted to anyone to use this software for any purpose,
+including commercial applications, and to alter it and redistribute it
+freely, subject to the following restrictions:
+
+1. The origin of this software must not be misrepresented; you must not
+   claim that you wrote the original software. If you use this software
+   in a product, an acknowledgment in the product documentation would be
+   appreciated but is not required.
+
+2. Altered source versions must be plainly marked as such, and must not be
+   misrepresented as being the original software.
+
+3. This notice may not be removed or altered from any source distribution.
 
 ==============================================================================
 zune-core 0.5.6, zune-jpeg 0.5.19

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MetaMint\Pdf\Tests;
 
+use InvalidArgumentException;
 use MetaMint\Pdf\Engine;
 use MetaMint\Pdf\PageSetup;
 use MetaMint\Pdf\PdfException;
@@ -61,6 +62,23 @@ final class EngineTest extends TestCase
         $rows = implode('', array_map(static fn (int $row): string => "<tr><td>Item {$row}<td>{$row}.00", range(1, 20_000)));
 
         $this->assertGreaterThan(200_000, strlen((new Engine)->render("<!DOCTYPE html><table>{$rows}</table>")));
+    }
+
+    /**
+     * A page in an open file is read from its start, wherever the file was
+     * left, and gives the PDF its text gives.
+     */
+    public function test_a_page_may_be_an_open_file(): void
+    {
+        $html = '<!DOCTYPE html><p>LR 1001</p>';
+        $page = tmpfile();
+        fwrite($page, $html);
+
+        $this->assertSame((new Engine)->render($html), (new Engine)->render($page));
+
+        fclose($page);
+        $this->expectException(InvalidArgumentException::class);
+        (new Engine)->render($page);
     }
 
     /**

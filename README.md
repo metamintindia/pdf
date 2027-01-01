@@ -16,6 +16,11 @@ $pdf = (new Engine)->render($html, new PageSetup(210, 297, margins: [6, 6, 6, 6]
 Sizes are in millimetres; margins go top, right, bottom, left. A page whose
 CSS has its own `@page` size or margins keeps those.
 
+A long page can be written to a file and handed over open, so PHP never holds
+it whole: `$page = tmpfile(); … (new Engine)->render($page, $setup)`. Blocks
+right inside `<body>` with a forced page break between them, such as many
+vouchers in one PDF, are made one at a time and need little memory.
+
 ## What a page may hold
 
 - Styles in `<style>` or `style=""`, pictures as `data:` addresses, drawings as
